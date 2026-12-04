@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+  --background: #fff1f2;
+  --foreground: #881337;
+  --card: #ffffff;
+  --card-foreground: #881337;
+  --primary: #be123c;
+  --primary-foreground: #ffffff;
+  --secondary: #fb7185;
+  --secondary-foreground: #0f172a;
+  --accent: #2563eb;
+  --accent-foreground: #ffffff;
+  --muted: #f0ecf2;
+  --muted-foreground: #475569;
+  --border: #fecdd3;
+  --ring: #be123c;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --success: #15803d;
+  --warning: #b45309;
+  --info: #1d4ed8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --radius-lg: 8px;
+  --radius-xl: 8px;
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-inter);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #0f172a;
+    --foreground: #fff1f2;
+    --card: #1e293b;
+    --card-foreground: #fff1f2;
+    --primary: #fb7185;
+    --primary-foreground: #0f172a;
+    --secondary: #e11d48;
+    --secondary-foreground: #ffffff;
+    --muted: #334155;
+    --muted-foreground: #cbd5e1;
+    --border: #475569;
+    --ring: #fb7185;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --accent: #60a5fa;
+    --accent-foreground: #0f172a;
+  }
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .content-enter {
+    animation: content-enter 220ms ease-out both;
+  }
+
+  @keyframes content-enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
